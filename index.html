@@ -990,13 +990,14 @@ img{background:#e9eef4}
 /* Home Explore: latest news compact cards under the theme tiles */
 .home-explore{padding-bottom:22px}
 .home-latest{margin-top:24px;border-top:2px solid var(--line);padding-top:18px}
-.home-latest-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.home-latest-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
 .home-latest-head h3{font-family:Georgia,"Times New Roman",serif;font-size:22px;margin:0;color:var(--navy)}
 .home-latest-head h3 span{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
  font-size:14px;font-weight:800;color:var(--mut)}
 .home-latest-date{margin-left:auto;font-size:12.5px;font-weight:800;color:var(--mut)}
-.home-latest-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;align-items:stretch}
-.home-news-item{display:flex;background:#fff;border:1.5px solid var(--line);
+.home-latest-row{gap:12px}
+.home-news-item{display:flex;flex:0 0 400px;max-width:86vw;scroll-snap-align:start;
+ background:#fff;border:1.5px solid var(--line);
  border-radius:16px;padding:13px 14px;min-width:0;box-shadow:0 3px 12px rgba(18,35,63,.05)}
 .home-news-body{flex:1;min-width:0;display:flex;flex-direction:column}
 .home-news-meta{display:flex;align-items:center;gap:6px;flex-wrap:wrap;
@@ -1014,9 +1015,9 @@ img{background:#e9eef4}
  justify-content:space-between;gap:10px;flex-wrap:nowrap}
 .home-news-foot .news-expr-btn{min-height:32px;padding:5px 12px;font-size:12.5px;white-space:nowrap}
 .home-news-foot .read-pill{margin:0 0 0 auto;font-size:12px;padding:6px 11px}
-@media(max-width:820px){.home-latest-grid{grid-template-columns:1fr}}
 @media(max-width:700px){
  .home-latest{margin-top:20px;padding-top:16px}
+ .home-news-item{flex-basis:84vw}
  .home-news-title{font-size:16px}
  .home-latest-date{margin-left:0}}
 @media(max-width:380px){
@@ -1411,16 +1412,19 @@ function howStripHTML(){
  +'</div></div>'}
 /* Homepage Explore: screenshot-style theme tile grid (14 tiles, no text buttons).
    Tapping a tile opens Explore filtered to that theme. Below the tiles, the
-   latest news as text-only compact cards (no images on the homepage; Explore
-   keeps each story's own image), tap title / 看表达解析 to open that story's
-   study page, 阅读原文 stays bottom-right. */
+   latest news as a horizontal scrolling row of text-only compact cards
+   (arrows, no dots; no images on the homepage, Explore keeps each story's
+   own image), tap title / 看表达解析 to open that story's study page,
+   阅读原文 stays bottom-right. */
 function homeLatestNewsHTML(){
  var items=newsSorted().slice(0,6);
  if(!items.length)return "";
  var h='<div class="home-latest"><div class="home-latest-head">'
  +'<h3>Latest News <span>最新新闻</span></h3>'
- +'<span class="home-latest-date">更新至 '+esc(items[0].date)+'</span></div>'
- +'<div class="home-latest-grid">';
+ +'<span class="home-latest-date">更新至 '+esc(items[0].date)+'</span>'
+ +'<div class="strip-btns"><button class="strip-btn" data-action="scroll-row" data-target="homeNewsRow" data-dir="-1" aria-label="向左滚动最新新闻">‹</button>'
+ +'<button class="strip-btn" data-action="scroll-row" data-target="homeNewsRow" data-dir="1" aria-label="向右滚动最新新闻">›</button></div></div>'
+ +'<div class="home-latest-row hscroll" id="homeNewsRow" data-keep-scroll="1">';
  h+=items.map(function(n){var t=theme(n.theme);var idx=NEWS.indexOf(n);
   return '<article class="home-news-item '+(t?t.cls:"")+'">'
   +'<div class="home-news-body">'
