@@ -1,0 +1,7 @@
+# Cici Signal
+
+Daily English podcast learning website.
+
+Live site: https://cici-0204.github.io/cici-signal/
+
+Stay curious. Keep growing.
